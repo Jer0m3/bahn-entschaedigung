@@ -1,2 +1,2 @@
-duckdb>=1.1
-tzdata
+duckdb==2.0.1
+tzdata==2026.6

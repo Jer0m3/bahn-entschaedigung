@@ -5,6 +5,7 @@ import functools
 import http.server
 import io
 import json
+import os
 import shutil
 import threading
 from datetime import date, datetime
@@ -12,8 +13,10 @@ from pathlib import Path
 
 import pytest
 
-pytest.importorskip("playwright")
-pypdf = pytest.importorskip("pypdf")
+if not os.environ.get("ALLE_TESTS"):      # lokal darf der Browser fehlen, auf GitHub nicht
+    pytest.importorskip("playwright")
+    pytest.importorskip("pypdf")
+import pypdf  # noqa: E402
 from playwright.sync_api import sync_playwright  # noqa: E402
 
 from bahnbot import tagesdaten  # noqa: E402
