@@ -1,0 +1,13 @@
+# Persönliche Daten und Zugänge: nie ins Repo
+config.py
+daten/
+*.sqlite*
+*.eml
+.env
+
+.venv/
+__pycache__/
+.pytest_cache/
+
+# Wird erzeugt: python -m bahnbot.tagesdaten
+web/daten/

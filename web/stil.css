@@ -1,0 +1,97 @@
+:root {
+  --grund: #f4f6f8; --flaeche: #fff; --text: #15202b; --leise: #5a6876; --rand: #d3dae1; --feldrand: #6f7d8b;
+  --haupt: #0b4f8a; --auf-haupt: #fff; --rot: #b3261e; --gut: #1c6b3c; --warn: #8a5300; --tafel: #10263c; --auf-tafel: #f2f6fa;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --grund: #0d141b; --flaeche: #17212b; --text: #e6ecf2; --leise: #9aa9b7; --rand: #2d3a47; --feldrand: #7d8d9c;
+    --haupt: #7fbcf2; --auf-haupt: #08233b; --rot: #ff9a90; --gut: #7fd6a0; --warn: #f2bd6b; --tafel: #0a1826; --auf-tafel: #e6ecf2;
+  }
+}
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--grund); color: var(--text); font: 1rem/1.5 system-ui, sans-serif; overflow-wrap: break-word; }
+header, main, footer { max-width: 44rem; margin: 0 auto; padding: 0 min(1rem, 4vw); }
+header { padding-top: 2rem; }
+h1 { font-size: 1.9rem; line-height: 1.15; margin: 0; letter-spacing: -.01em; }
+header p { margin: .4rem 0 1.5rem; color: var(--leise); max-width: 34rem; }
+h2 { font-size: 1.15rem; margin: 0 0 .8rem; }
+h3 { font-size: 1.05rem; margin: 0 0 .4rem; }
+section { background: var(--flaeche); border: 1px solid var(--rand); border-radius: 10px; padding: min(1.1rem, 4.5vw); margin-bottom: 1rem; }
+p { margin: .4rem 0; }
+small, .leise { color: var(--leise); }
+small { font-size: .9em; display: inline-block; }
+::placeholder { color: var(--leise); opacity: 1; }
+footer { color: var(--leise); font-size: .85rem; padding-bottom: 2rem; }
+a { color: var(--haupt); }
+
+label { display: block; min-width: 0; }
+input:not([type=checkbox]) { display: block; width: 100%; margin-top: .2rem; padding: .55rem .6rem; font: inherit; font-size: 1rem;
+  color: inherit; background: var(--grund); border: 1px solid var(--feldrand); border-radius: 6px; min-height: 2.75rem; }
+input[aria-invalid=true] { border: 2px solid var(--rot); }
+button, .knopf { font: inherit; min-height: 2.75rem; min-width: 2.75rem; padding: .5rem min(.9rem, 3.5vw); border-radius: 6px; cursor: pointer; border: 1px solid transparent; }
+.haupt { background: var(--haupt); color: var(--auf-haupt); font-weight: 600; }
+.still { background: none; color: var(--haupt); border-color: var(--feldrand); }
+.gefahr { color: var(--rot); }
+.knopf { display: inline-flex; align-items: center; text-decoration: none; }
+button:disabled { opacity: .6; cursor: wait; }
+:focus-visible { outline: 3px solid var(--haupt); outline-offset: 2px; }
+
+.strecke { display: flex; flex-wrap: wrap; gap: .5rem; align-items: end; margin-bottom: .7rem; }
+.strecke label { flex: 1 1 11rem; }
+.zeile { display: flex; flex-wrap: wrap; gap: .6rem; align-items: end; margin-top: .6rem; }
+.zeile label:not(.knopf) { flex: 1 1 9rem; }
+.raster { display: flex; flex-wrap: wrap; gap: .7rem; margin: .8rem 0; }
+.raster label { flex: 1 1 8rem; }
+.raster .breit { flex: 2 1 12rem; }
+.raster .ganz { flex: 1 1 100%; }
+.haken { display: flex; gap: .6rem; margin: .8rem 0; padding: .5rem 0; cursor: pointer; }
+.haken span { min-width: 0; overflow-wrap: anywhere; }
+.haken input { width: 1.5rem; height: 1.5rem; margin: 0; flex: none; }
+#auswahl:not(:empty) { margin-top: 1.1rem; }
+
+ul.tafel, ul.fahrten { list-style: none; margin: .6rem 0; padding: 0; }
+.tafel { background: var(--tafel); color: var(--auf-tafel); border-radius: 8px; max-height: min(24rem, 65vh); overflow-y: auto; }
+.tafel li + li { border-top: 1px solid rgb(255 255 255 / .13); }
+.zug { display: flex; flex-wrap: wrap; align-items: baseline; gap: .1rem .8rem; width: 100%; text-align: left; background: none; color: inherit; border: 0; border-radius: 0; }
+.zug:hover { background: rgb(255 255 255 / .09); }
+.tafel :focus-visible { outline-color: #ffd34d; outline-offset: -3px; }
+.uhr, .plus, .betrag { font-variant-numeric: tabular-nums; }
+.linie { font-weight: 600; }
+.zug .uhr { min-width: 7rem; }
+.zug .plus { margin-left: auto; }
+.plus { text-align: right; white-space: nowrap; }
+.tafel .rot { color: #ffb3aa; font-weight: 600; }
+.tafel .leise { color: #b3c2d0; }
+.rot { color: var(--rot); }
+
+.karte { border: 1px solid var(--rand); border-radius: 8px; padding: 1rem; }
+.karte h3 { font-size: 1.3rem; }
+.karte > * + * { margin-top: .7rem; }
+.karte > .haupt { margin-right: .5rem; }
+.frage { font-weight: 600; }
+.chips { display: flex; flex-wrap: wrap; gap: .5rem; }
+
+.antrag { overflow-wrap: anywhere; }
+.monat + .monat { border-top: 1px solid var(--rand); margin-top: 1.1rem; padding-top: 1.1rem; }
+.betrag { font-size: 1.9rem; font-weight: 700; line-height: 1.1; }
+.fahrten li { display: flex; flex-wrap: wrap; gap: .1rem .6rem; padding: .3rem 0; align-items: center; min-height: 2.75rem; }
+.fahrten li + li { border-top: 1px solid var(--rand); }
+.strecke-text { flex: 1 1 8rem; min-width: 0; }
+.weg { background: none; border: 0; color: var(--leise); font-size: 1.3rem; padding: 0; }
+.antrag { border: 1px solid var(--rand); border-radius: 8px; padding: .9rem; margin-top: .8rem; }
+.antrag ol { padding-left: 1.2rem; }
+.antrag ol .haupt, .antrag ol .still { margin-top: .4rem; }
+.antrag ol li + li { margin-top: .8rem; }
+.meldung.fehler { color: var(--rot); }
+.meldung.gut { color: var(--gut); }
+.meldung.warnung { color: var(--warn); }
+summary { cursor: pointer; padding: .55rem 0; min-height: 2.75rem; }
+summary h2 { display: inline; }
+#person-stand { color: var(--gut); font-size: .9rem; margin-left: .4rem; }
+
+@media (max-width: 30rem) {
+  .zeile button { flex: 1 1 auto; }
+}
+.nur-vorlesen { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; margin: 0; }
+h2:focus, h3:focus, p:focus { outline: none; }      /* nur per Programm fokussiert, kein Bedienelement */
+progress { display: block; width: 100%; height: .8rem; margin: .8rem 0 .4rem; accent-color: var(--haupt); }

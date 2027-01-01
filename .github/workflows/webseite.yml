@@ -1,0 +1,67 @@
+# Holt täglich neue Zugdaten und veröffentlicht die Webseite auf GitHub Pages.
+# Voraussetzung im Repo: Settings → Pages → Source: GitHub Actions
+# Die Zugdaten kommen nie ins Git, sie liegen nur im Zwischenspeicher und auf der Seite.
+name: Webseite
+
+on:
+  schedule:
+    - cron: "17 10 * * *"     # UTC, also 11:17 Uhr im Winter und 12:17 Uhr im Sommer
+  workflow_dispatch:
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: webseite             # nie zwei Läufe gleichzeitig
+  cancel-in-progress: false
+
+env:
+  TAGE: 62                    # laufender und voriger Monat, rund 360 MB
+
+jobs:
+  bauen:
+    runs-on: ubuntu-latest
+    timeout-minutes: 45
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1  # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-python@6d4fd22b20465ccc0f7354476588e8df7c9ca0e0  # v7.1.0
+        with:
+          python-version: "3.13"
+      - run: pip install -r requirements.txt pytest
+      - name: Regeln prüfen
+        run: python -m pytest -q -p no:cacheprovider tests/test_bot.py tests/test_faelle.py tests/test_tagesdaten.py
+      - name: Vorhandene Zugdaten übernehmen
+        uses: actions/cache/restore@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: web/daten
+          key: zugdaten-${{ github.run_id }}
+          restore-keys: zugdaten-
+      - name: Neue Zugdaten aufbereiten
+        # Höchstens 10 Tage je Lauf. Nach dem ersten Start füllt sich das Fenster über einige Tage.
+        run: python -m bahnbot.tagesdaten --letzte "$TAGE" --hoechstens 10 --aufraeumen
+      - name: Zugdaten für den nächsten Lauf merken
+        uses: actions/cache/save@55cc8345863c7cc4c66a329aec7e433d2d1c52a9  # v6.1.0
+        with:
+          path: web/daten
+          key: zugdaten-${{ github.run_id }}-${{ github.run_attempt }}
+      - uses: actions/upload-pages-artifact@184611a949513b20f61dfa428290541c8711cfdf  # v5.0.1
+        with:
+          path: web
+          retention-days: 1
+
+  veroeffentlichen:
+    needs: bauen
+    runs-on: ubuntu-latest
+    permissions:
+      pages: write
+      id-token: write
+    environment:
+      name: github-pages
+      url: ${{ steps.seite.outputs.page_url }}
+    steps:
+      - id: seite
+        uses: actions/deploy-pages@368f82528645a54fb793d4d04e342629a3f51346  # v5.0.1

@@ -1,0 +1,93 @@
+<!doctype html>
+<html lang="de">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; script-src 'self'; style-src 'self'; connect-src 'self'; img-src 'self' data:; base-uri 'none'; form-action 'none'">
+<meta name="referrer" content="no-referrer">
+<meta name="color-scheme" content="light dark">
+<title>Zug zu spät? Entschädigung fürs Deutschlandticket</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="stil.css">
+</head>
+<body>
+<header>
+  <h1>Zug zu spät?</h1>
+  <p>Verspätungen mit dem Deutschlandticket sammeln und am Monatsende als fertigen Antrag verschicken.</p>
+</header>
+<p id="ansage" class="nur-vorlesen" role="status"></p>
+<main>
+  <section aria-labelledby="t-fahrt">
+    <h2 id="t-fahrt">Fahrt eintragen</h2>
+    <form id="suche" autocomplete="off">
+      <div class="strecke">
+        <label>Von <input name="von" list="orte" required></label>
+        <button type="button" id="tauschen" class="still" aria-label="Start und Ziel tauschen">⇄</button>
+        <label>Nach <input name="nach" list="orte" required></label>
+      </div>
+      <div id="umstiege"></div>
+      <div class="zeile">
+        <label>Datum <input name="tag" type="date" required></label>
+        <label>Abfahrt gegen <small>(freiwillig)</small> <input name="ab" type="time"></label>
+        <button type="button" id="umstieg" class="still">+ Umstieg</button>
+        <button class="haupt">Züge zeigen</button>
+      </div>
+      <datalist id="orte"></datalist>
+    </form>
+    <div id="auswahl"></div>
+  </section>
+
+  <section aria-labelledby="t-stand">
+    <h2 id="t-stand" tabindex="-1">Gesammelt</h2>
+    <div id="stand"></div>
+  </section>
+
+  <section aria-labelledby="t-person">
+    <details id="person-box">
+      <summary><h2 id="t-person">Meine Daten</h2> <span id="person-stand"></span></summary>
+      <p class="leise">Nur für den Antrag nötig. Alles bleibt in diesem Browser.</p>
+      <form id="person">
+        <div class="raster">
+          <label>Vorname <input name="vorname" autocomplete="given-name" required></label>
+          <label>Nachname <input name="nachname" autocomplete="family-name" required></label>
+          <label class="breit">Straße <input name="strasse" autocomplete="off" required></label>
+          <label>Nr. <input name="hausnummer" autocomplete="off" required></label>
+          <label>PLZ <input name="plz" inputmode="numeric" pattern="\d{5}" autocomplete="postal-code" required></label>
+          <label class="breit">Ort <input name="ort" autocomplete="address-level2" required></label>
+          <label class="ganz">E-Mail <input name="email" type="email" autocomplete="email" required></label>
+          <label class="ganz">IBAN <input name="iban" aria-describedby="person-meldung" autocomplete="off" spellcheck="false" required></label>
+          <label class="ganz">Ticketnummer <input name="ticketnummer" autocomplete="off" required></label>
+          <label class="ganz">Monatspreis <small>(nur ändern, wenn du weniger zahlst, z. B. Jobticket)</small>
+            <input name="preis" inputmode="decimal" placeholder="regulärer Preis" autocomplete="off"></label>
+          <label class="ganz">Ticket als PDF oder Bild <input name="ticket" type="file" accept=".pdf,.png,.jpg,.jpeg"></label>
+        </div>
+        <label class="haken"><input name="weitergabe" type="checkbox">
+          <span>Die DB darf meine Daten an das zuständige Bahnunternehmen weitergeben. <small>Das Formular fragt danach, ohne Haken steht dort „Nein“.</small></span></label>
+        <button class="haupt">Speichern</button>
+        <p id="person-meldung" role="status"></p>
+      </form>
+    </details>
+  </section>
+
+  <section aria-labelledby="t-sichern">
+    <details>
+      <summary><h2 id="t-sichern">Sichern und löschen</h2></summary>
+      <p class="leise">Dein Browser kann gespeicherte Daten löschen. Die Sicherung enthält nur Fahrten und Anträge, keine persönlichen Daten.</p>
+      <div class="zeile">
+        <button type="button" id="sichern" class="still">Sicherung herunterladen</button>
+        <label class="still knopf">Sicherung einlesen <input type="file" id="einlesen" accept=".json" hidden></label>
+        <button type="button" id="alles-weg" class="still gefahr">Alles löschen</button>
+      </div>
+      <p id="sichern-meldung" role="status"></p>
+    </details>
+  </section>
+</main>
+<footer>
+  <p>Zugdaten: Deutsche Bahn, Timetables API, über
+    <a href="https://huggingface.co/datasets/piebro/deutsche-bahn-data" rel="noreferrer">piebro/deutsche-bahn-data</a>
+    (<a href="https://creativecommons.org/licenses/by/4.0/deed.de" rel="noreferrer">CC BY 4.0</a>), aufbereitet.
+    Kein Angebot der Deutschen Bahn, keine Rechtsberatung.</p>
+</footer>
+<script type="module" src="js/app.js"></script>
+</body>
+</html>
