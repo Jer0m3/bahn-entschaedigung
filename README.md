@@ -70,12 +70,12 @@ Der Hauptzweig ist geschützt. Jede Änderung kommt über einen Pull Request, do
 (`.github/workflows/pruefen.yml`). Nach dem Zusammenführen laufen sie erneut, erst danach geht die
 Seite online. Dependabot schlägt einmal im Monat Updates für Pakete und GitHub-Bausteine vor.
 
-## Daten
+## Lizenz
 
-Deutsche Bahn, Timetables API (CC BY 4.0). Ältere Fahrten:
-[piebro/deutsche-bahn-data](https://huggingface.co/datasets/piebro/deutsche-bahn-data).
+Der eigene Code steht unter der [MIT-Lizenz](LICENSE). Diese Bestandteile behalten ihre eigene:
 
-## Fremde Bestandteile
-
-- `web/formular/eu-antrag-de.pdf`: Formular der Europäischen Kommission nach Durchführungsverordnung (EU) 2024/949
-- `web/extern/pdf-lib.min.js`: [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, MIT-Lizenz
+| Bestandteil | Herkunft | Lizenz |
+|---|---|---|
+| `web/extern/pdf-lib.min.js` | [pdf-lib](https://github.com/Hopding/pdf-lib) 1.17.1, Andrew Dillon | [MIT](web/extern/pdf-lib-LICENSE.md) |
+| `web/formular/eu-antrag-de.pdf` | [Europäische Kommission](https://europa.eu/youreurope/citizens/travel/passenger-rights/rail/index_de.htm), Formular nach Durchführungsverordnung (EU) 2024/949. Die Datei ist unverändert, die Webseite füllt sie aus. | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) |
+| Zugdaten und `bahnbot/bahnhoefe.csv` | Deutsche Bahn, Timetables API, über [piebro/deutsche-bahn-data](https://huggingface.co/datasets/piebro/deutsche-bahn-data), aufbereitet | [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/deed.de) |
