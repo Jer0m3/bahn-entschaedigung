@@ -64,6 +64,12 @@ Neue Ticketarten kommen in `bahnbot/tickets.py` und `web/js/rechnen.js`. Gemeins
 .venv/bin/python -m pytest -q
 ```
 
+## Änderungen veröffentlichen
+
+Der Hauptzweig ist geschützt. Jede Änderung kommt über einen Pull Request, dort laufen alle Tests
+(`.github/workflows/pruefen.yml`). Nach dem Zusammenführen laufen sie erneut, erst danach geht die
+Seite online. Dependabot schlägt einmal im Monat Updates für Pakete und GitHub-Bausteine vor.
+
 ## Daten
 
 Deutsche Bahn, Timetables API (CC BY 4.0). Ältere Fahrten:
